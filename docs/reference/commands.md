@@ -35,7 +35,7 @@ gtr-manager with the project's Go; `gtr` runs the others itself.
 | `gtr <script>` | a script whose name is not a command |
 | `gtr test [--unit\|--integration\|--e2e] [--coverage [--html] [--min N]] [--watch] [-r] [--run RE] [-v] [--race\|--no-race]` | `go test ./...` with tags and coverage |
 | `gtr build [-t os/arch]... [--all-targets] [--archive] [--version V]` | build by the `build` block |
-| `gtr dev [-- args]` | build, run, rebuild and restart on changes |
+| `gtr dev [--mode tiered\|interp\|native] [-- args]` | run and keep current: a change runs from source at once, go build takes over (ADR-0013) |
 
 ## Releases and the registry
 

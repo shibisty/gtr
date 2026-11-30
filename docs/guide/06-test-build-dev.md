@@ -66,13 +66,35 @@ var Version, Commit, Date = "dev", "", ""   // set by ldflags
 ## Dev: reload on change
 
 ```bash
-gtr dev                    # build, run, rebuild and restart on every change
+gtr dev                    # a change runs from source at once; go build takes over
+gtr dev --mode native      # build, run, rebuild and restart on every change
 gtr dev -- --port 8080     # arguments for the program
 ```
 
-`gtr dev` watches the Go files, `gtr.json` and `.env` of the package and of every
-workspace member, and loads `.env` like scripts do. A failed build keeps the old process
-running and prints the error. In a web application with @fullstack/bundler, the browser
+`gtr dev` watches the Go files, `gtr.json` and `.env` of the package, of every workspace
+member and of `file:` packages, and loads `.env` like scripts do.
+
+As in PHP, a change is visible on the next refresh, with no compile step to wait for
+(ADR-0013):
+
+- **The interpreter runs your code.** The module you develop and the packages you edit run
+  from source in an interpreter (gtr-devhost on ixgo), usually within half a second of a
+  save.
+- **The rest is compiled once.** Your other packages and all dependencies are compiled into
+  a host program that gtr keeps in `~/.gtr/dev`. The first `gtr dev` builds it, which takes
+  a minute or two; after that it is rebuilt only when the dependencies change.
+- **The native build takes over.** `go build` runs in the background and replaces the
+  interpreted version when it is ready, so the program soon runs exactly as it will in
+  production.
+- **gtr holds the address.** A program that serves HTTP runs behind gtr, on the address in
+  `HTTP_ADDR` (or the variable named by `dev.addrEnv`). A request right after a save waits
+  for the new version. Broken code shows an error page with links to the lines. The
+  `X-Gtr-Dev-Tier` header says which tier answered.
+
+Some things differ in the interpreter: CPU-heavy code is much slower, Delve cannot debug
+it, and stack traces show interpreter frames. Either wait for the native build (the
+console says when it took over) or use `--mode native`. To keep a package compiled, list
+it in `"dev": {"compile": ["passport/passwordhash"]}`; `interpret` does the opposite. In a web application with @fullstack/bundler, the browser
 also reloads by itself and CSS changes apply without a reload ([Web applications](12-web-apps.md)).
 
 Next: [Go versions](07-go-versions.md).

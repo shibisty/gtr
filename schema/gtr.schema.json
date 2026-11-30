@@ -92,6 +92,22 @@
         }
       }
     },
+    "dev": {
+      "description": "gtr dev (ADR-0013): interpreted start, native build in the background.",
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "mode": { "enum": ["tiered", "interp", "native"], "default": "tiered", "description": "tiered: a change runs from source at once, go build takes over; interp: interpreter only; native: build and restart." },
+        "addr": { "type": "string", "description": "Where gtr listens (default: the value of addrEnv, else :8080)." },
+        "addrEnv": { "type": "string", "default": "HTTP_ADDR", "description": "The variable the program reads its listen address from; each instance gets 127.0.0.1:<port> (or a bare port when the value is one)." },
+        "proxy": { "type": "boolean", "description": "Hold the address and proxy to the program (default: when the program imports net/http)." },
+        "swap": { "enum": ["overlap", "stop-first"], "default": "overlap", "description": "stop-first: stop the old instance before the new one starts." },
+        "wait": { "type": "string", "pattern": "^[0-9]+(ms|s|m|h)$", "default": "30s", "description": "How long a request waits for an instance." },
+        "stopTimeout": { "type": "string", "pattern": "^[0-9]+(ms|s|m|h)$", "default": "5s" },
+        "interpret": { "type": "array", "items": { "type": "string" }, "description": "Import-path patterns (x/... for x and below) always run from source." },
+        "compile": { "type": "array", "items": { "type": "string" }, "description": "Import-path patterns always compiled into the host (wins over interpret)." }
+      }
+    },
     "test": {
       "type": "object",
       "additionalProperties": false,

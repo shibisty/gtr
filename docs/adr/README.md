@@ -18,5 +18,6 @@ Statuses: **Accepted** — agreed; **Proposed** — awaiting the author's decisi
 | [0010](0010-build-test-release.md) | Build, test, release and links | Accepted |
 | [0011](0011-mcp.md) | gtr mcp: the MCP server for Claude | Accepted |
 | [0012](0012-scopes-and-monorepos.md) | Scoped names (`@orm/postgres`) and publishing monorepos (`gtr publish -r`) | Accepted |
+| [0013](0013-dev-interpreter.md) | gtr dev: start in an interpreter, switch to a native build | Proposed |
 
 The prototype that validated 0001 and 0002: [docs/prototype/bridge](../prototype/bridge/README.md).
