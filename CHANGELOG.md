@@ -2,7 +2,11 @@
 
 ## Unreleased
 
+## 0.2.0 — 2026-12-24
+
 ### Added
+- gtr-manager 0.2.0: `gtr dev` starts a change in an interpreter and switches to a native
+  build (ADR-0013); the `dev` block of `gtr.json` in the schema.
 - Documentation in `docs/`: a guide from installing gtr to creating, developing, testing,
   building and publishing a project (14 pages), and references for the commands, gtr.json and
   the environment.
